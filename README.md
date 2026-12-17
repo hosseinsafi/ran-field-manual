@@ -14,14 +14,14 @@ The module walks from end-to-end architecture down to the physical layer and bac
 
 | # | Widget | Idea |
 |---|--------|------|
-| W01 | Architecture & O-RAN explorers | Click-through network element maps |
-| W02 | Coverage vs capacity | Band, sites, bandwidth, power, demand → SINR map and verdict |
-| W03 | Beamforming | Array size, steering, interferers, tilt → gain/SINR/throughput |
-| W04 | Link adaptation | SINR, mobility, rank → MCS/BLER/throughput |
-| W05 | Scheduler | PF / round-robin / max-C/I with URLLC pre-emption, live |
-| W06 | Handover | Speed, hysteresis, TTT → ping-pong vs late-HO failures |
-| W08 | Digital twin monitor | Live twin map: traffic scenarios, site failure, small cells |
-| W09 | Energy | Carriers, antenna config, sleep depth → power and savings |
+| W1 | Architecture & O-RAN explorers | Click-through network element maps |
+| W2 | Coverage vs capacity | Band, sites, bandwidth, power, demand → SINR map and verdict |
+| W3 | Beamforming | Array size, steering, interferers, tilt → gain/SINR/throughput |
+| W4 | Link adaptation | SINR, mobility, rank → MCS/BLER/throughput |
+| W5 | Scheduler | PF / round-robin / max-C/I with URLLC pre-emption, live |
+| W6 | Handover | Speed, hysteresis, TTT → ping-pong vs late-HO failures |
+| W8 | Digital twin monitor | Live twin map: traffic scenarios, site failure, small cells |
+| W9 | Energy | Carriers, antenna config, sleep depth → power and savings |
 | W10 | Evolution map | Clickable 4G→6G technology timeline |
 | **W-Twin** | **Twin sandbox** | **The digital-twin workflow: deployed baseline → candidate scenario → forecast deltas → deploy or discard, plus seeded 200-trial Monte-Carlo what-ifs and scenario presets** |
 

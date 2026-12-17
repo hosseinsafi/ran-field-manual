@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12 — Palette and numbering
+
+- Applied the hsafi.com colour palette across the module (CSS, inline styles and all canvas widgets): teal for good / mid-band, coral for bad / low-band, orchid for congestion / high-band, peach for caution. Darker same-hue inks are used only for small text, where the pastel tones would be hard to read.
+- Removed leading zeros from section numbers (0–9) and widget labels (Widget 1–9).
+- No changes to any model, calculation or widget behaviour.
+
 ## 2026-07 — Twin sandbox (digital-twin workflow widget)
 
 - **Added the Twin sandbox widget** as new section 21 (`#s29`), inserted immediately after the Digital twin networks section containing W08.

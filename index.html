@@ -8,11 +8,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Public+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#EDF1F4; --panel:#FFFFFF; --ink:#101B26; --ink2:#3D4E5C; --line:#C9D3DB;
-  --low:#C25327;   /* 700 MHz  — long wavelength, warm */
-  --mid:#0E7C6B;   /* 3.5 GHz  — teal */
-  --high:#5A4FBF;  /* 28 GHz+  — short wavelength, cool */
-  --lowbg:#F7E4DA; --midbg:#DCEEE9; --highbg:#E4E1F6;
+  --paper:#F3F5F5; --panel:#FFFFFF; --ink:#172F43; --ink2:#384E60; --line:#D2D8D9;
+  --low:#FF8894;   /* 700 MHz  — long wavelength, warm */
+  --mid:#5CC2C6;   /* 3.5 GHz  — teal */
+  --high:#C387C2;  /* 28 GHz+  — short wavelength, cool */
+  --lowbg:#FFDBBA; --midbg:#D4F1D8; --highbg:#F7DFF6;
+  /* text-safe darker inks of the band hues (derived, not palette colours) */
+  --low-ink:#A63A4A; --mid-ink:#075E66; --high-ink:#6B3F78;
+  /* full hsafi.com palette, available to any rule */
+  --peach:#FFDBBA; --salmon:#FFACA8; --coral:#FF8894; --aqua:#A1E0DD; --teal:#5CC2C6;
+  --steel:#88AED2; --mint:#D4F1D8; --lilac:#F7DFF6; --pink:#FA85B9; --orchid:#C387C2;
+  --sky:#A4E9FF; --blue:#5EA8E6; --grey:#D2D8D9; --silver:#ADB5BB;
   --mono:'IBM Plex Mono',ui-monospace,monospace;
   --disp:'Space Grotesk',system-ui,sans-serif;
   --body:'Public Sans',system-ui,sans-serif;
@@ -21,7 +27,7 @@
 html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.62}
-a{color:var(--mid)}
+a{color:var(--mid-ink)}
 .wrap{display:grid;grid-template-columns:250px 1fr;max-width:1240px;margin:0 auto}
 /* ---------- Sidebar: the spectrum axis ---------- */
 nav#axis{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:26px 14px 40px 20px;border-right:1px solid var(--line)}
@@ -52,25 +58,25 @@ code,.m{font-family:var(--mono);font-size:.88em;background:#fff;border:1px solid
 .formula{font-family:var(--mono);font-size:14px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--mid);border-radius:6px;padding:12px 16px;margin:14px 0;overflow-x:auto;white-space:pre}
 /* callouts keyed to bands */
 .note{border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:16px 0;background:var(--panel)}
-.note.low{background:var(--lowbg);border-color:#E0B9A6}
-.note.mid{background:var(--midbg);border-color:#A9D4CB}
-.note.high{background:var(--highbg);border-color:#C6C1EA}
+.note.low{background:var(--lowbg);border-color:#FFACA8}
+.note.mid{background:var(--midbg);border-color:#A1E0DD}
+.note.high{background:var(--highbg);border-color:#C387C2}
 .note b.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:5px}
 /* tables */
 table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13.5px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;text-align:left;background:var(--ink);color:#EDF1F4;padding:9px 12px;font-weight:500}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;text-align:left;background:var(--ink);color:#F3F5F5;padding:9px 12px;font-weight:500}
 td{padding:8px 12px;border-top:1px solid var(--line);vertical-align:top}
-tr:nth-child(even) td{background:#F7FAFB}
+tr:nth-child(even) td{background:#F9FAFA}
 td.k{font-weight:600;white-space:nowrap}
 /* widget shell */
-.widget{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:26px 0;overflow:hidden;box-shadow:0 1px 0 rgba(16,27,38,.04)}
-.widget header{display:flex;align-items:baseline;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line);background:linear-gradient(0deg,#FAFCFD,#fff)}
+.widget{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:26px 0;overflow:hidden;box-shadow:0 1px 0 rgba(23,47,67,.04)}
+.widget header{display:flex;align-items:baseline;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line);background:linear-gradient(0deg,#F9FAFA,#fff)}
 .widget header .wtag{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--ink);border-radius:4px;padding:2px 7px}
 .widget header h4{margin:0;font-size:15px}
 .widget header .sub{font-size:12px;color:var(--ink2);margin-left:auto;font-family:var(--mono)}
 .wbody{display:grid;grid-template-columns:250px 1fr;min-height:200px}
 .wbody.stack{grid-template-columns:1fr}
-.wctl{padding:16px 18px;border-right:1px solid var(--line);background:#FAFCFD}
+.wctl{padding:16px 18px;border-right:1px solid var(--line);background:#F9FAFA}
 .wbody.stack .wctl{border-right:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px 26px}
 .wout{padding:16px 18px;min-width:0}
 .ctl{margin-bottom:13px;min-width:170px}
@@ -79,8 +85,8 @@ td.k{font-weight:600;white-space:nowrap}
 input[type=range]{width:100%;accent-color:var(--mid)}
 select,button.wbtn{font-family:var(--mono);font-size:12px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);width:100%}
 button.wbtn{cursor:pointer;width:auto}
-button.wbtn:hover{border-color:var(--mid);color:var(--mid)}
-button.wbtn.danger:hover{border-color:var(--low);color:var(--low)}
+button.wbtn:hover{border-color:var(--mid);color:var(--mid-ink)}
+button.wbtn.danger:hover{border-color:var(--low);color:var(--low-ink)}
 .presets{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .presets .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);width:100%;margin-bottom:2px}
 .presets .wbtn{font-size:11px;padding:4px 8px}
@@ -89,7 +95,7 @@ button.wbtn.danger:hover{border-color:var(--low);color:var(--low)}
 .seg button.on{background:var(--ink);color:#fff}
 canvas{display:block;width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}
 .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.stat{flex:1 1 110px;background:#FAFCFD;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.stat{flex:1 1 110px;background:#F9FAFA;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
 .stat .v{font-family:var(--mono);font-size:18px;font-weight:500}
 .stat .l{font-size:10.5px;font-family:var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink2)}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;font-family:var(--mono);color:var(--ink2);margin-top:8px}
@@ -98,7 +104,7 @@ canvas{display:block;width:100%;border:1px solid var(--line);border-radius:8px;b
 .diagram{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:18px 0}
 .diagram svg{width:100%;height:auto;display:block}
 .diagram figcaption{font-size:12px;font-family:var(--mono);color:var(--ink2);margin-top:8px;text-align:center}
-.detail{background:#FAFCFD;border:1px dashed var(--line);border-radius:8px;padding:12px 15px;font-size:13.5px;margin-top:10px;min-height:64px}
+.detail{background:#F9FAFA;border:1px dashed var(--line);border-radius:8px;padding:12px 15px;font-size:13.5px;margin-top:10px;min-height:64px}
 .detail b{font-family:var(--mono);font-size:12px}
 /* takeaway cards */
 .takeaways{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:16px 20px;margin:22px 0}
@@ -109,19 +115,19 @@ details.gloss{border-bottom:1px solid var(--line);padding:8px 2px}
 details.gloss summary{cursor:pointer;font-weight:600;font-size:14px}
 details.gloss p{margin:6px 0 4px;font-size:13.5px;color:var(--ink2)}
 .chip{display:inline-block;font-family:var(--mono);font-size:10.5px;padding:2px 8px;border-radius:10px;border:1px solid var(--line);background:#fff;margin:0 4px 4px 0}
-.chip.low{background:var(--lowbg);border-color:#E0B9A6;color:#8A3A1B}
-.chip.mid{background:var(--midbg);border-color:#A9D4CB;color:#0A5C4F}
-.chip.high{background:var(--highbg);border-color:#C6C1EA;color:#453C99}
+.chip.low{background:var(--lowbg);border-color:#FFACA8;color:#A63A4A}
+.chip.mid{background:var(--midbg);border-color:#A1E0DD;color:#075E66}
+.chip.high{background:var(--highbg);border-color:#C387C2;color:#6B3F78}
 /* maturity badges: deployed → standardized → study → research → speculative */
 .mat{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.06em;padding:2px 7px;border-radius:4px;margin:0 6px 3px 0;vertical-align:1px;border:1px solid}
-.mat.dep{background:#DCEEE9;border-color:#8FC9BD;color:#0A5C4F}     /* commercially deployed */
-.mat.std{background:#D9EAF5;border-color:#9DC6E0;color:#1B5A7E}     /* standardized / being standardized */
-.mat.study{background:#FBF0D6;border-color:#E4C878;color:#7A5A12}   /* study item / early spec */
-.mat.res{background:#F1E9FA;border-color:#CBB6E8;color:#5A3E93}     /* research direction */
-.mat.spec{background:#F4E0DA;border-color:#E0B0A0;color:#8A3A1B}    /* speculative / pre-standard */
+.mat.dep{background:#D4F1D8;border-color:#A1E0DD;color:#075E66}     /* commercially deployed */
+.mat.std{background:#A4E9FF;border-color:#5EA8E6;color:#22547A}     /* standardized / being standardized */
+.mat.study{background:#FFDBBA;border-color:#FFACA8;color:#8A5A1F}   /* study item / early spec */
+.mat.res{background:#F7DFF6;border-color:#C387C2;color:#6B3F78}     /* research direction */
+.mat.spec{background:#FFDBBA;border-color:#FFACA8;color:#A63A4A}    /* speculative / pre-standard */
 .matkey{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;font-family:var(--mono);color:var(--ink2);margin:10px 0 4px}
 /* model-scope note under widgets */
-.mscope{border:1px solid var(--line);border-left:3px solid var(--ink2);border-radius:0 8px 8px 0;background:#FAFBFC;padding:10px 14px;margin:12px 0 2px;font-size:12.5px;color:var(--ink2);line-height:1.5}
+.mscope{border:1px solid var(--line);border-left:3px solid var(--ink2);border-radius:0 8px 8px 0;background:#F9FAFA;padding:10px 14px;margin:12px 0 2px;font-size:12.5px;color:var(--ink2);line-height:1.5}
 .mscope b{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);display:block;margin-bottom:3px}
 @media(max-width:900px){
   .wrap{grid-template-columns:1fr}
@@ -150,9 +156,9 @@ details.gloss p{margin:6px 0 4px;font-size:13.5px;color:var(--ink2)}
 
 /* verdict chips (low/medium/high) */
 .dtwin-vchip{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.05em;padding:1px 7px;border-radius:9px;border:1px solid;vertical-align:2px;margin-left:6px}
-.dtwin-vchip.low{background:var(--midbg);border-color:#8FC9BD;color:#0A5C4F}
-.dtwin-vchip.medium{background:#FBF0D6;border-color:#E4C878;color:#7A5A12}
-.dtwin-vchip.high{background:var(--lowbg);border-color:#E0B9A6;color:#8A3A1B}
+.dtwin-vchip.low{background:var(--midbg);border-color:#A1E0DD;color:#075E66}
+.dtwin-vchip.medium{background:#FFDBBA;border-color:#FFACA8;color:#8A5A1F}
+.dtwin-vchip.high{background:var(--lowbg);border-color:#FFACA8;color:#A63A4A}
 
 /* rule-traceability line inside the recommendation detail box */
 .dtwin-rule{font-family:var(--mono);font-size:11.5px;color:var(--ink2);margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}
@@ -161,20 +167,20 @@ details.gloss p{margin:6px 0 4px;font-size:13.5px;color:var(--ink2)}
 
 /* deployed | candidate comparison table */
 table.dtwin-cmp{width:100%;border-collapse:collapse;margin-top:8px;font-size:12.5px;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-table.dtwin-cmp th{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;text-align:left;color:var(--ink2);background:#FAFCFD;padding:6px 10px;border-bottom:1px solid var(--line);font-weight:500}
+table.dtwin-cmp th{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;text-align:left;color:var(--ink2);background:#F9FAFA;padding:6px 10px;border-bottom:1px solid var(--line);font-weight:500}
 table.dtwin-cmp td{padding:5px 10px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;vertical-align:top}
 table.dtwin-cmp td.k{font-family:var(--body);font-size:12.5px;color:var(--ink2);white-space:nowrap}
 table.dtwin-cmp tr:first-child td{border-top:0}
-.dtwin-good{color:#0E7C6B;font-weight:600}
-.dtwin-bad{color:#C25327;font-weight:600}
+.dtwin-good{color:#075E66;font-weight:600}
+.dtwin-bad{color:#A63A4A;font-weight:600}
 .dtwin-neu{color:var(--ink2)}
 .dtwin-cap{font-size:12px;color:var(--ink2);margin:8px 0 6px}
 .dtwin-btns{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 4px}
-#twDeploy{border-color:var(--mid);color:var(--mid);font-weight:600}
+#twDeploy{border-color:var(--mid);color:var(--mid-ink);font-weight:600}
 #twDeploy:hover{background:var(--midbg)}
 
 /* what-if trials panel + stale state */
-.dtwin-trials .dtwin-stale-note{display:none;font-family:var(--mono);font-size:11px;color:#8A3A1B;background:var(--lowbg);border:1px solid #E0B9A6;border-radius:6px;padding:3px 8px;margin-top:8px}
+.dtwin-trials .dtwin-stale-note{display:none;font-family:var(--mono);font-size:11px;color:#A63A4A;background:var(--lowbg);border:1px solid #FFACA8;border-radius:6px;padding:3px 8px;margin-top:8px}
 .dtwin-trials.dtwin-stale .stats,.dtwin-trials.dtwin-stale .dtwin-trsum{opacity:.4}
 .dtwin-trials.dtwin-stale .dtwin-stale-note{display:inline-block}
 .dtwin-trsum{font-family:var(--mono);font-size:11.5px;color:var(--ink2);margin-top:8px}
@@ -193,16 +199,16 @@ table.dtwin-cmp tr:first-child td{border-top:0}
   <div class="brand">RAN / RADIO / BASEBAND<small>An interactive field manual · 4G → 6G</small></div>
   <div class="axisbar" title="700 MHz ————— 3.5 GHz ————— 300 GHz"></div>
   <ol>
-    <li><a href="#s0"><span class="n">00</span>Executive overview</a></li>
-    <li><a href="#s1"><span class="n">01</span>End-to-end architecture</a></li>
-    <li><a href="#s2"><span class="n">02</span>RAN fundamentals</a></li>
-    <li><a href="#s3"><span class="n">03</span>4G → 5G → 5G-A → 6G</a></li>
-    <li><a href="#s4"><span class="n">04</span>5G RAN architecture &amp; splits</a></li>
-    <li><a href="#s23"><span class="n">05</span>Synchronization &amp; timing</a></li>
-    <li><a href="#s5"><span class="n">06</span>NR air interface</a></li>
-    <li><a href="#s6"><span class="n">07</span>Spectrum &amp; propagation</a></li>
-    <li><a href="#s7"><span class="n">08</span>Antennas, mMIMO, beamforming</a></li>
-    <li><a href="#s8"><span class="n">09</span>Baseband processing</a></li>
+    <li><a href="#s0"><span class="n">0</span>Executive overview</a></li>
+    <li><a href="#s1"><span class="n">1</span>End-to-end architecture</a></li>
+    <li><a href="#s2"><span class="n">2</span>RAN fundamentals</a></li>
+    <li><a href="#s3"><span class="n">3</span>4G → 5G → 5G-A → 6G</a></li>
+    <li><a href="#s4"><span class="n">4</span>5G RAN architecture &amp; splits</a></li>
+    <li><a href="#s23"><span class="n">5</span>Synchronization &amp; timing</a></li>
+    <li><a href="#s5"><span class="n">6</span>NR air interface</a></li>
+    <li><a href="#s6"><span class="n">7</span>Spectrum &amp; propagation</a></li>
+    <li><a href="#s7"><span class="n">8</span>Antennas, mMIMO, beamforming</a></li>
+    <li><a href="#s8"><span class="n">9</span>Baseband processing</a></li>
     <li><a href="#s24"><span class="n">10</span>RF hardware reality</a></li>
     <li><a href="#s9"><span class="n">11</span>PHY &amp; link adaptation</a></li>
     <li><a href="#s10"><span class="n">12</span>MAC &amp; scheduling</a></li>
@@ -228,7 +234,7 @@ table.dtwin-cmp tr:first-child td{border-top:0}
 <main>
 <!-- ============ 00 EXECUTIVE OVERVIEW ============ -->
 <section id="s0">
-  <div class="eyebrow"><span class="band" style="background:linear-gradient(90deg,var(--low),var(--mid),var(--high))"></span>00 · Executive overview</div>
+  <div class="eyebrow"><span class="band" style="background:linear-gradient(90deg,var(--low),var(--mid),var(--high))"></span>0 · Executive overview</div>
   <h1>Mobile Networks from the Antenna Inward</h1>
   <p class="lede">A mobile network is a distributed real-time signal-processing machine. Its scarcest resource is radio spectrum; its hardest constraint is physics; its most expensive mistake is deploying the wrong thing in the wrong place. This module builds your understanding from the electromagnetic wave up to the AI-driven control loops of 6G.</p>
 
@@ -254,7 +260,7 @@ table.dtwin-cmp tr:first-child td{border-top:0}
 
 <!-- ============ 01 END-TO-END ARCHITECTURE ============ -->
 <section id="s1">
-  <div class="eyebrow"><span class="band" style="background:var(--mid)"></span>01 · End-to-end architecture</div>
+  <div class="eyebrow"><span class="band" style="background:var(--mid)"></span>1 · End-to-end architecture</div>
   <h2>From a Phone to the Internet: the Whole Machine</h2>
 
   <h3>Intuition</h3>
@@ -271,34 +277,34 @@ table.dtwin-cmp tr:first-child td{border-top:0}
   </ol>
 
   <div class="widget">
-    <header><span class="wtag">Widget 01</span><h4>Network Architecture Explorer</h4><span class="sub">click any element</span></header>
+    <header><span class="wtag">Widget 1</span><h4>Network Architecture Explorer</h4><span class="sub">click any element</span></header>
     <div class="wbody stack">
       <div class="wout">
         <svg id="archSvg" viewBox="0 0 940 300" font-family="IBM Plex Mono,monospace">
-          <defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#3D4E5C"/></marker></defs>
+          <defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#384E60"/></marker></defs>
           <!-- latency bands -->
-          <text x="120" y="288" font-size="10" fill="#8a97a1" text-anchor="middle">fronthaul &lt;100 µs</text>
-          <text x="330" y="288" font-size="10" fill="#8a97a1" text-anchor="middle">midhaul ~1–10 ms</text>
-          <text x="560" y="288" font-size="10" fill="#8a97a1" text-anchor="middle">backhaul ~1–30 ms</text>
+          <text x="120" y="288" font-size="10" fill="#ADB5BB" text-anchor="middle">fronthaul &lt;100 µs</text>
+          <text x="330" y="288" font-size="10" fill="#ADB5BB" text-anchor="middle">midhaul ~1–10 ms</text>
+          <text x="560" y="288" font-size="10" fill="#ADB5BB" text-anchor="middle">backhaul ~1–30 ms</text>
           <!-- links -->
-          <g stroke="#3D4E5C" stroke-width="1.5" marker-end="url(#arr)">
+          <g stroke="#384E60" stroke-width="1.5" marker-end="url(#arr)">
             <line x1="78" y1="150" x2="108" y2="150"/><line x1="188" y1="150" x2="228" y2="150"/>
             <line x1="308" y1="150" x2="358" y2="150"/><line x1="438" y1="150" x2="488" y2="150"/>
             <line x1="618" y1="150" x2="668" y2="150"/><line x1="798" y1="150" x2="838" y2="150"/>
             <line x1="553" y1="120" x2="553" y2="82" marker-end="url(#arr)"/>
           </g>
-          <text x="205" y="142" font-size="9" fill="#8a97a1">eCPRI</text>
-          <text x="325" y="142" font-size="9" fill="#8a97a1">F1</text>
-          <text x="456" y="142" font-size="9" fill="#8a97a1">NG</text>
+          <text x="205" y="142" font-size="9" fill="#ADB5BB">eCPRI</text>
+          <text x="325" y="142" font-size="9" fill="#ADB5BB">F1</text>
+          <text x="456" y="142" font-size="9" fill="#ADB5BB">NG</text>
           <!-- nodes (data-k keys into JS dictionary) -->
-          <g class="anode" data-k="ue"><rect x="18" y="122" width="60" height="56" rx="9" fill="#fff" stroke="#101B26" stroke-width="1.4"/><text x="48" y="147" font-size="11" text-anchor="middle" font-weight="600">UE</text><text x="48" y="163" font-size="8.5" text-anchor="middle" fill="#3D4E5C">phone/IoT</text></g>
-          <g class="anode" data-k="ru"><rect x="108" y="122" width="80" height="56" rx="9" fill="#F7E4DA" stroke="#C25327" stroke-width="1.4"/><text x="148" y="147" font-size="11" text-anchor="middle" font-weight="600">RU + antenna</text><text x="148" y="163" font-size="8.5" text-anchor="middle" fill="#8A3A1B">low-PHY · RF</text></g>
-          <g class="anode" data-k="du"><rect x="228" y="122" width="80" height="56" rx="9" fill="#DCEEE9" stroke="#0E7C6B" stroke-width="1.4"/><text x="268" y="147" font-size="11" text-anchor="middle" font-weight="600">DU</text><text x="268" y="163" font-size="8.5" text-anchor="middle" fill="#0A5C4F">hi-PHY·MAC·RLC</text></g>
-          <g class="anode" data-k="cu"><rect x="358" y="122" width="80" height="56" rx="9" fill="#DCEEE9" stroke="#0E7C6B" stroke-width="1.4"/><text x="398" y="147" font-size="11" text-anchor="middle" font-weight="600">CU</text><text x="398" y="163" font-size="8.5" text-anchor="middle" fill="#0A5C4F">PDCP·SDAP·RRC</text></g>
-          <g class="anode" data-k="core"><rect x="488" y="122" width="130" height="56" rx="9" fill="#E4E1F6" stroke="#5A4FBF" stroke-width="1.4"/><text x="553" y="147" font-size="11" text-anchor="middle" font-weight="600">5G Core</text><text x="553" y="163" font-size="8.5" text-anchor="middle" fill="#453C99">AMF·SMF·UPF</text></g>
-          <g class="anode" data-k="edge"><rect x="493" y="30" width="120" height="52" rx="9" fill="#fff" stroke="#5A4FBF" stroke-dasharray="4 3" stroke-width="1.3"/><text x="553" y="52" font-size="10.5" text-anchor="middle" font-weight="600">Edge cloud</text><text x="553" y="68" font-size="8.5" text-anchor="middle" fill="#453C99">local UPF · MEC apps</text></g>
-          <g class="anode" data-k="net"><rect x="668" y="122" width="130" height="56" rx="9" fill="#fff" stroke="#101B26" stroke-width="1.4"/><text x="733" y="147" font-size="11" text-anchor="middle" font-weight="600">Internet / DC</text><text x="733" y="163" font-size="8.5" text-anchor="middle" fill="#3D4E5C">cloud services</text></g>
-          <g class="anode" data-k="mano"><rect x="838" y="112" width="86" height="76" rx="9" fill="#101B26" stroke="#101B26"/><text x="881" y="142" font-size="10.5" text-anchor="middle" fill="#fff" font-weight="600">MANO /</text><text x="881" y="157" font-size="10.5" text-anchor="middle" fill="#fff" font-weight="600">SMO</text><text x="881" y="173" font-size="8" text-anchor="middle" fill="#C9D3DB">observes all</text></g>
+          <g class="anode" data-k="ue"><rect x="18" y="122" width="60" height="56" rx="9" fill="#fff" stroke="#172F43" stroke-width="1.4"/><text x="48" y="147" font-size="11" text-anchor="middle" font-weight="600">UE</text><text x="48" y="163" font-size="8.5" text-anchor="middle" fill="#384E60">phone/IoT</text></g>
+          <g class="anode" data-k="ru"><rect x="108" y="122" width="80" height="56" rx="9" fill="#FFDBBA" stroke="#FF8894" stroke-width="1.4"/><text x="148" y="147" font-size="11" text-anchor="middle" font-weight="600">RU + antenna</text><text x="148" y="163" font-size="8.5" text-anchor="middle" fill="#A63A4A">low-PHY · RF</text></g>
+          <g class="anode" data-k="du"><rect x="228" y="122" width="80" height="56" rx="9" fill="#D4F1D8" stroke="#5CC2C6" stroke-width="1.4"/><text x="268" y="147" font-size="11" text-anchor="middle" font-weight="600">DU</text><text x="268" y="163" font-size="8.5" text-anchor="middle" fill="#075E66">hi-PHY·MAC·RLC</text></g>
+          <g class="anode" data-k="cu"><rect x="358" y="122" width="80" height="56" rx="9" fill="#D4F1D8" stroke="#5CC2C6" stroke-width="1.4"/><text x="398" y="147" font-size="11" text-anchor="middle" font-weight="600">CU</text><text x="398" y="163" font-size="8.5" text-anchor="middle" fill="#075E66">PDCP·SDAP·RRC</text></g>
+          <g class="anode" data-k="core"><rect x="488" y="122" width="130" height="56" rx="9" fill="#F7DFF6" stroke="#C387C2" stroke-width="1.4"/><text x="553" y="147" font-size="11" text-anchor="middle" font-weight="600">5G Core</text><text x="553" y="163" font-size="8.5" text-anchor="middle" fill="#6B3F78">AMF·SMF·UPF</text></g>
+          <g class="anode" data-k="edge"><rect x="493" y="30" width="120" height="52" rx="9" fill="#fff" stroke="#C387C2" stroke-dasharray="4 3" stroke-width="1.3"/><text x="553" y="52" font-size="10.5" text-anchor="middle" font-weight="600">Edge cloud</text><text x="553" y="68" font-size="8.5" text-anchor="middle" fill="#6B3F78">local UPF · MEC apps</text></g>
+          <g class="anode" data-k="net"><rect x="668" y="122" width="130" height="56" rx="9" fill="#fff" stroke="#172F43" stroke-width="1.4"/><text x="733" y="147" font-size="11" text-anchor="middle" font-weight="600">Internet / DC</text><text x="733" y="163" font-size="8.5" text-anchor="middle" fill="#384E60">cloud services</text></g>
+          <g class="anode" data-k="mano"><rect x="838" y="112" width="86" height="76" rx="9" fill="#172F43" stroke="#172F43"/><text x="881" y="142" font-size="10.5" text-anchor="middle" fill="#fff" font-weight="600">MANO /</text><text x="881" y="157" font-size="10.5" text-anchor="middle" fill="#fff" font-weight="600">SMO</text><text x="881" y="173" font-size="8" text-anchor="middle" fill="#D2D8D9">observes all</text></g>
         </svg>
         <div class="detail" id="archDetail"><b>Click a block.</b> Each element shows its function, its latency budget, and what breaks if it is mis-dimensioned.</div>
       </div>
@@ -314,7 +320,7 @@ table.dtwin-cmp tr:first-child td{border-top:0}
 </section>
 <!-- ============ 02 RAN FUNDAMENTALS ============ -->
 <section id="s2">
-  <div class="eyebrow"><span class="band" style="background:var(--mid)"></span>02 · RAN fundamentals</div>
+  <div class="eyebrow"><span class="band" style="background:var(--mid)"></span>2 · RAN fundamentals</div>
   <h2>What the RAN Actually Does</h2>
 
   <h3>Intuition</h3>
@@ -356,7 +362,7 @@ table.dtwin-cmp tr:first-child td{border-top:0}
 
 <!-- ============ 03 GENERATIONS ============ -->
 <section id="s3">
-  <div class="eyebrow"><span class="band" style="background:linear-gradient(90deg,var(--low),var(--high))"></span>03 · Generations</div>
+  <div class="eyebrow"><span class="band" style="background:linear-gradient(90deg,var(--low),var(--high))"></span>3 · Generations</div>
   <h2>4G → 5G → 5G-Advanced → 6G</h2>
 
   <h3>Intuition</h3>
@@ -379,7 +385,7 @@ table.dtwin-cmp tr:first-child td{border-top:0}
   </table>
 
   <table>
-    <tr><th></th><th style="color:#F5B79E">4G LTE(-A)</th><th style="color:#9EDCD0">5G (Rel-15/16)</th><th style="color:#9EDCD0">5G-Advanced (Rel-18/19/20)</th><th style="color:#CCC5F5">6G (Rel-21+, ~2030)</th></tr>
+    <tr><th></th><th style="color:#FFACA8">4G LTE(-A)</th><th style="color:#A1E0DD">5G (Rel-15/16)</th><th style="color:#A1E0DD">5G-Advanced (Rel-18/19/20)</th><th style="color:#F7DFF6">6G (Rel-21+, ~2030)</th></tr>
     <tr><td class="k">Architecture</td><td>eNB + EPC, flat IP</td><td>gNB (CU/DU/RU) + SBA core, slicing</td><td>+ AI-native functions, NES, RedCap eXtensions</td><td>AI-native E2E, sensing-native, cell-free candidate, subnetwork of subnetworks</td></tr>
     <tr><td class="k">Peak rate</td><td>~1 Gbps (CA)</td><td>~10–20 Gbps</td><td>~20+ Gbps, better cell-edge &amp; UL</td><td>100 Gbps–1 Tbps targets</td></tr>
     <tr><td class="k">User-plane latency</td><td>~10–20 ms</td><td>~1–4 ms (URLLC ~1 ms)</td><td>&lt;1 ms deterministic options</td><td>0.1 ms targets, in-network computing</td></tr>
@@ -397,7 +403,7 @@ table.dtwin-cmp tr:first-child td{border-top:0}
 </section>
 <!-- ============ 04 5G RAN ARCHITECTURE ============ -->
 <section id="s4">
-  <div class="eyebrow"><span class="band" style="background:var(--mid)"></span>04 · 5G RAN architecture</div>
+  <div class="eyebrow"><span class="band" style="background:var(--mid)"></span>4 · 5G RAN architecture</div>
   <h2>Disaggregating the gNodeB: CU, DU, RU and the Splits</h2>
 
   <h3>Intuition</h3>
@@ -454,7 +460,7 @@ Fronthaul BW (split 7.2x, freq domain) ≈ 2 · N_layers · N_SC · sym/s · bit
 </section>
 <!-- ============ 23 SYNCHRONIZATION & TIMING ============ -->
 <section id="s23">
-  <div class="eyebrow"><span class="band" style="background:var(--mid)"></span>05 · Synchronization &amp; timing</div>
+  <div class="eyebrow"><span class="band" style="background:var(--mid)"></span>5 · Synchronization &amp; timing</div>
   <h2>The Invisible Clock That Holds TDD Together</h2>
 
   <h3>Intuition</h3>
@@ -483,7 +489,7 @@ Fronthaul BW (split 7.2x, freq domain) ≈ 2 · N_layers · N_SC · sym/s · bit
 </section>
 <!-- ============ 05 NR AIR INTERFACE ============ -->
 <section id="s5">
-  <div class="eyebrow"><span class="band" style="background:var(--mid)"></span>06 · NR air interface</div>
+  <div class="eyebrow"><span class="band" style="background:var(--mid)"></span>6 · NR air interface</div>
   <h2>5G NR: One Radio, Many Personalities</h2>
 
   <h3>Intuition</h3>
@@ -528,7 +534,7 @@ Fronthaul BW (split 7.2x, freq domain) ≈ 2 · N_layers · N_SC · sym/s · bit
 
 <!-- ============ 06 SPECTRUM & PROPAGATION ============ -->
 <section id="s6">
-  <div class="eyebrow"><span class="band" style="background:linear-gradient(90deg,var(--low),var(--mid),var(--high))"></span>07 · Spectrum &amp; propagation</div>
+  <div class="eyebrow"><span class="band" style="background:linear-gradient(90deg,var(--low),var(--mid),var(--high))"></span>7 · Spectrum &amp; propagation</div>
   <h2>Spectrum: the Real Estate of Wireless</h2>
 
   <h3>Intuition</h3>
@@ -553,9 +559,9 @@ Typical exterior wall: 700 MHz ~10 dB · 3.5 GHz ~20 dB · 28 GHz ~40+ dB (often
   <h3>The three-band portfolio</h3>
   <table>
     <tr><th>Band</th><th>Examples</th><th>Character</th><th>Role</th></tr>
-    <tr><td class="k" style="color:var(--low)">Low (&lt;1 GHz)</td><td>n28 700, n5 850, n8 900</td><td>FDD, 2×10–20 MHz, superb propagation &amp; indoor reach</td><td>Coverage layer, rural, deep indoor, IoT — thin capacity</td></tr>
-    <tr><td class="k" style="color:var(--mid)">Mid (1–7 GHz)</td><td>n78 3.5 GHz (80–100 MHz TDD), n77, n41 2.6</td><td>The balance point; mMIMO viable</td><td>The 5G workhorse: capacity with real coverage</td></tr>
-    <tr><td class="k" style="color:var(--high)">mmWave (24–52 GHz)</td><td>n257/n258/n260/n261</td><td>400–800 MHz carriers, LOS-ish, blockage-prone</td><td>Hotspots, FWA, venues, industrial — capacity islands</td></tr>
+    <tr><td class="k" style="color:var(--low-ink)">Low (&lt;1 GHz)</td><td>n28 700, n5 850, n8 900</td><td>FDD, 2×10–20 MHz, superb propagation &amp; indoor reach</td><td>Coverage layer, rural, deep indoor, IoT — thin capacity</td></tr>
+    <tr><td class="k" style="color:var(--mid-ink)">Mid (1–7 GHz)</td><td>n78 3.5 GHz (80–100 MHz TDD), n77, n41 2.6</td><td>The balance point; mMIMO viable</td><td>The 5G workhorse: capacity with real coverage</td></tr>
+    <tr><td class="k" style="color:var(--high-ink)">mmWave (24–52 GHz)</td><td>n257/n258/n260/n261</td><td>400–800 MHz carriers, LOS-ish, blockage-prone</td><td>Hotspots, FWA, venues, industrial — capacity islands</td></tr>
   </table>
 
   <h3>Channel effects you must model</h3>
@@ -574,7 +580,7 @@ Typical exterior wall: 700 MHz ~10 dB · 3.5 GHz ~20 dB · 28 GHz ~40+ dB (often
   </ul>
 
   <div class="widget">
-    <header><span class="wtag">Widget 02</span><h4>Coverage &amp; Capacity Simulator</h4><span class="sub">path-loss driven heatmap</span></header>
+    <header><span class="wtag">Widget 2</span><h4>Coverage &amp; Capacity Simulator</h4><span class="sub">path-loss driven heatmap</span></header>
     <div class="wbody">
       <div class="wctl">
         <div class="ctl"><label>Band <output id="ccBandO">3.5 GHz</output></label>
@@ -587,7 +593,7 @@ Typical exterior wall: 700 MHz ~10 dB · 3.5 GHz ~20 dB · 28 GHz ~40+ dB (often
       </div>
       <div class="wout">
         <canvas id="ccCanvas" width="640" height="380"></canvas>
-        <div class="legend"><span><i style="background:#0E7C6B"></i>strong SINR</span><span><i style="background:#E7C46B"></i>usable</span><span><i style="background:#C25327"></i>weak/edge</span><span><i style="background:#3a3f45"></i>coverage hole</span><span><i style="background:#5A4FBF"></i>congested cell ring</span></div>
+        <div class="legend"><span><i style="background:#5CC2C6"></i>strong SINR</span><span><i style="background:#FFDBBA"></i>usable</span><span><i style="background:#FF8894"></i>weak/edge</span><span><i style="background:#384E60"></i>coverage hole</span><span><i style="background:#C387C2"></i>congested cell ring</span></div>
         <div class="stats">
           <div class="stat"><div class="v" id="ccCov">–</div><div class="l">area covered</div></div>
           <div class="stat"><div class="v" id="ccCap">–</div><div class="l">cell capacity (avg)</div></div>
@@ -602,7 +608,7 @@ Typical exterior wall: 700 MHz ~10 dB · 3.5 GHz ~20 dB · 28 GHz ~40+ dB (often
 </section>
 <!-- ============ 07 ANTENNAS / MASSIVE MIMO ============ -->
 <section id="s7">
-  <div class="eyebrow"><span class="band" style="background:var(--mid)"></span>08 · Antennas &amp; massive MIMO</div>
+  <div class="eyebrow"><span class="band" style="background:var(--mid)"></span>8 · Antennas &amp; massive MIMO</div>
   <h2>Steering Energy Through Space</h2>
 
   <h3>Intuition</h3>
@@ -622,7 +628,7 @@ Gain ≈ 10·log₁₀(N) dBi (+ element gain) · HPBW ≈ 102°/N (d=λ/2)</div
   </ul>
 
   <div class="widget">
-    <header><span class="wtag">Widget 03</span><h4>Beamforming Simulator</h4><span class="sub">array factor, live</span></header>
+    <header><span class="wtag">Widget 3</span><h4>Beamforming Simulator</h4><span class="sub">array factor, live</span></header>
     <div class="wbody">
       <div class="wctl">
         <div class="ctl"><label>Elements N <output id="bfNO">16</output></label><input type="range" id="bfN" min="2" max="128" step="1" value="16"></div>
@@ -651,24 +657,24 @@ Gain ≈ 10·log₁₀(N) dBi (+ element gain) · HPBW ≈ 102°/N (d=λ/2)</div
 
 <!-- ============ 08 BASEBAND ============ -->
 <section id="s8">
-  <div class="eyebrow"><span class="band" style="background:var(--mid)"></span>09 · Baseband processing</div>
+  <div class="eyebrow"><span class="band" style="background:var(--mid)"></span>9 · Baseband processing</div>
   <h2>Baseband: Where Bits Become Waveforms</h2>
 
   <h3>Intuition</h3>
   <p>Baseband is the assembly line between IP packets and RF samples. Downlink is a <em>protection and shaping</em> pipeline: take a scheduled block of bits, armor it against errors (coding), pack it densely (modulation), spread it across antennas (MIMO), and paint it onto the time-frequency grid (OFDM). Uplink is the mirror run in reverse — but much harder, because the receiver must first <em>discover</em> what the channel did to the signal before it can undo it.</p>
 
   <div class="diagram"><svg viewBox="0 0 940 210" font-family="IBM Plex Mono,monospace" font-size="10">
-    <defs><marker id="arr2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#3D4E5C"/></marker></defs>
-    <text x="10" y="18" font-weight="600" font-size="11" fill="#101B26">DOWNLINK TX CHAIN</text>
+    <defs><marker id="arr2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#384E60"/></marker></defs>
+    <text x="10" y="18" font-weight="600" font-size="11" fill="#172F43">DOWNLINK TX CHAIN</text>
     <g>
-      <g stroke="#3D4E5C" stroke-width="1.2" marker-end="url(#arr2)">
+      <g stroke="#384E60" stroke-width="1.2" marker-end="url(#arr2)">
         <line x1="100" y1="52" x2="112" y2="52"/><line x1="204" y1="52" x2="216" y2="52"/><line x1="308" y1="52" x2="320" y2="52"/><line x1="412" y1="52" x2="424" y2="52"/><line x1="516" y1="52" x2="528" y2="52"/><line x1="620" y1="52" x2="632" y2="52"/><line x1="724" y1="52" x2="736" y2="52"/><line x1="828" y1="52" x2="840" y2="52"/>
       </g>
-      <g fill="#DCEEE9" stroke="#0E7C6B" stroke-width="1.1">
+      <g fill="#D4F1D8" stroke="#5CC2C6" stroke-width="1.1">
         <rect x="10" y="34" width="90" height="36" rx="6"/><rect x="112" y="34" width="92" height="36" rx="6"/><rect x="216" y="34" width="92" height="36" rx="6"/><rect x="320" y="34" width="92" height="36" rx="6"/><rect x="424" y="34" width="92" height="36" rx="6"/><rect x="528" y="34" width="92" height="36" rx="6"/><rect x="632" y="34" width="92" height="36" rx="6"/>
       </g>
-      <g fill="#F7E4DA" stroke="#C25327" stroke-width="1.1"><rect x="736" y="34" width="92" height="36" rx="6"/><rect x="840" y="34" width="90" height="36" rx="6"/></g>
-      <g fill="#101B26" text-anchor="middle">
+      <g fill="#FFDBBA" stroke="#FF8894" stroke-width="1.1"><rect x="736" y="34" width="92" height="36" rx="6"/><rect x="840" y="34" width="90" height="36" rx="6"/></g>
+      <g fill="#172F43" text-anchor="middle">
         <text x="55" y="49">Scheduler</text><text x="55" y="61">QoS · MCS</text>
         <text x="158" y="49">LDPC encode</text><text x="158" y="61">+ CRC, rate match</text>
         <text x="262" y="49">Scramble +</text><text x="262" y="61">modulate (QAM)</text>
@@ -680,16 +686,16 @@ Gain ≈ 10·log₁₀(N) dBi (+ element gain) · HPBW ≈ 102°/N (d=λ/2)</div
         <text x="885" y="49">DAC · PA</text><text x="885" y="61">antenna</text>
       </g>
     </g>
-    <text x="10" y="112" font-weight="600" font-size="11" fill="#101B26">UPLINK RX CHAIN</text>
+    <text x="10" y="112" font-weight="600" font-size="11" fill="#172F43">UPLINK RX CHAIN</text>
     <g>
-      <g stroke="#3D4E5C" stroke-width="1.2" marker-end="url(#arr2)">
+      <g stroke="#384E60" stroke-width="1.2" marker-end="url(#arr2)">
         <line x1="100" y1="146" x2="112" y2="146"/><line x1="204" y1="146" x2="216" y2="146"/><line x1="308" y1="146" x2="320" y2="146"/><line x1="412" y1="146" x2="424" y2="146"/><line x1="516" y1="146" x2="528" y2="146"/><line x1="620" y1="146" x2="632" y2="146"/><line x1="724" y1="146" x2="736" y2="146"/><line x1="828" y1="146" x2="840" y2="146"/>
       </g>
-      <g fill="#F7E4DA" stroke="#C25327" stroke-width="1.1"><rect x="10" y="128" width="90" height="36" rx="6"/><rect x="112" y="128" width="92" height="36" rx="6"/></g>
-      <g fill="#DCEEE9" stroke="#0E7C6B" stroke-width="1.1">
+      <g fill="#FFDBBA" stroke="#FF8894" stroke-width="1.1"><rect x="10" y="128" width="90" height="36" rx="6"/><rect x="112" y="128" width="92" height="36" rx="6"/></g>
+      <g fill="#D4F1D8" stroke="#5CC2C6" stroke-width="1.1">
         <rect x="216" y="128" width="92" height="36" rx="6"/><rect x="320" y="128" width="92" height="36" rx="6"/><rect x="424" y="128" width="92" height="36" rx="6"/><rect x="528" y="128" width="92" height="36" rx="6"/><rect x="632" y="128" width="92" height="36" rx="6"/><rect x="736" y="128" width="92" height="36" rx="6"/><rect x="840" y="128" width="90" height="36" rx="6"/>
       </g>
-      <g fill="#101B26" text-anchor="middle">
+      <g fill="#172F43" text-anchor="middle">
         <text x="55" y="143">LNA · ADC</text><text x="55" y="155">sync (time/freq)</text>
         <text x="158" y="143">CP strip + FFT</text><text x="158" y="155">to freq domain</text>
         <text x="262" y="143">Channel est.</text><text x="262" y="155">from DMRS</text>
@@ -701,7 +707,7 @@ Gain ≈ 10·log₁₀(N) dBi (+ element gain) · HPBW ≈ 102°/N (d=λ/2)</div
         <text x="885" y="143">CRC check</text><text x="885" y="155">→ MAC/RLC</text>
       </g>
     </g>
-    <text x="470" y="196" text-anchor="middle" fill="#8a97a1" font-size="9.5">amber = RU (7.2x split) · teal = DU high-PHY/MAC — the split line runs between iFFT/FFT and the rest</text>
+    <text x="470" y="196" text-anchor="middle" fill="#ADB5BB" font-size="9.5">amber = RU (7.2x split) · teal = DU high-PHY/MAC — the split line runs between iFFT/FFT and the rest</text>
   </svg><figcaption>The baseband pipeline. In split 7.2x the RU owns the (i)FFT boundary and analog front-end; the DU owns everything channel-aware.</figcaption></div>
 
   <h3>Downlink stages worth internalizing</h3>
@@ -778,7 +784,7 @@ Outer loop:     if ACK ratio > target → nudge MCS up; on NACK → back off
   <p><strong>Mobility poisons the loop:</strong> CQI is measured, reported, scheduled, transmitted — 5–10 ms of aging. At high Doppler the channel has moved on; the network must apply a back-off margin, sacrificing efficiency for robustness. This staleness problem is exactly what Rel-18's AI-based CSI prediction attacks.</p>
 
   <div class="widget">
-    <header><span class="wtag">Widget 04</span><h4>Link Adaptation Simulator</h4><span class="sub">SINR → MCS → throughput</span></header>
+    <header><span class="wtag">Widget 4</span><h4>Link Adaptation Simulator</h4><span class="sub">SINR → MCS → throughput</span></header>
     <div class="wbody">
       <div class="wctl">
         <div class="ctl"><label>SINR <output id="laSinrO">15 dB</output></label><input type="range" id="laSinr" min="-8" max="32" value="15"></div>
@@ -826,7 +832,7 @@ QoS-aware:   metric × delay/GBR multipliers; URLLC preempts via mini-slots
   </ul>
 
   <div class="widget">
-    <header><span class="wtag">Widget 05</span><h4>Scheduler Simulator</h4><span class="sub">live TTI-by-TTI allocation</span></header>
+    <header><span class="wtag">Widget 5</span><h4>Scheduler Simulator</h4><span class="sub">live TTI-by-TTI allocation</span></header>
     <div class="wbody">
       <div class="wctl">
         <div class="ctl"><label>Policy</label>
@@ -916,7 +922,7 @@ Connected:  measurement report → HO decision → prep over Xn → RRC Reconfig
   </ul>
 
   <div class="widget">
-    <header><span class="wtag">Widget 06</span><h4>Handover Simulator</h4><span class="sub">drive the corridor</span></header>
+    <header><span class="wtag">Widget 6</span><h4>Handover Simulator</h4><span class="sub">drive the corridor</span></header>
     <div class="wbody">
       <div class="wctl">
         <div class="ctl"><label>Speed <output id="hoSpdO">60 km/h</output></label><input type="range" id="hoSpd" min="3" max="300" step="1" value="60"></div>
@@ -974,7 +980,7 @@ Connected:  measurement report → HO decision → prep over Xn → RRC Reconfig
     <tr><td class="k">CoMP / coordination</td><td>Neighboring cells jointly schedule, beam-coordinate, or jointly transmit</td><td>Fronthaul/backhaul + CSI overhead — full-blown JT-CoMP is the intellectual ancestor of cell-free massive MIMO</td></tr>
   </table>
 
-  <div class="note mid"><b class="tag">Use Widget 02 as your planning simulator</b>
+  <div class="note mid"><b class="tag">Use Widget 2 as your planning simulator</b>
   The Coverage &amp; Capacity Simulator in Section 07 implements this section's physics: best-server SINR with inter-cell interference, load per site, and band-dependent path loss. Revisit it after reading this section — set 19 sites at 3.5 GHz and watch SINR <em>fall</em> in overlap zones as you densify without tilt discipline.</div>
 </section>
 <!-- ============ 26 UPLINK: THE LIMITING DIRECTION ============ -->
@@ -1051,37 +1057,37 @@ Connected:  measurement report → HO decision → prep over Xn → RRC Reconfig
   <p>Classic RAN is a vertically integrated appliance: one vendor's radio, baseband, software, and algorithms, coordinated over proprietary interfaces. O-RAN's bet is that the RAN can be rebuilt like a data center: open interfaces between disaggregated parts (O-RU / O-DU / O-CU), cloud infrastructure underneath, and — the genuinely new idea — a <strong>programmable control layer</strong> (the RICs) where third-party apps can read RAN state and steer its behavior.</p>
 
   <div class="widget">
-    <header><span class="wtag">Widget 07</span><h4>O-RAN Architecture Explorer</h4><span class="sub">click any element</span></header>
+    <header><span class="wtag">Widget 7</span><h4>O-RAN Architecture Explorer</h4><span class="sub">click any element</span></header>
     <div class="wbody stack">
       <div class="wout">
         <svg id="oranSvg" viewBox="0 0 940 330" font-family="IBM Plex Mono,monospace">
-          <defs><marker id="arr3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#3D4E5C"/></marker></defs>
+          <defs><marker id="arr3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#384E60"/></marker></defs>
           <!-- SMO band -->
-          <g class="onode" data-k="smo"><rect x="20" y="18" width="900" height="66" rx="10" fill="#101B26"/><text x="470" y="42" font-size="12" fill="#fff" text-anchor="middle" font-weight="600">SMO — Service Management &amp; Orchestration</text></g>
-          <g class="onode" data-k="nrtric"><rect x="330" y="50" width="280" height="26" rx="6" fill="#E4E1F6" stroke="#5A4FBF"/><text x="470" y="67" font-size="10.5" text-anchor="middle" font-weight="600">Non-RT RIC (&gt;1 s) · hosts rApps</text></g>
-          <g class="onode" data-k="rapp"><rect x="640" y="50" width="120" height="26" rx="6" fill="#fff" stroke="#5A4FBF" stroke-dasharray="3 2"/><text x="700" y="67" font-size="10" text-anchor="middle">rApps</text></g>
+          <g class="onode" data-k="smo"><rect x="20" y="18" width="900" height="66" rx="10" fill="#172F43"/><text x="470" y="42" font-size="12" fill="#fff" text-anchor="middle" font-weight="600">SMO — Service Management &amp; Orchestration</text></g>
+          <g class="onode" data-k="nrtric"><rect x="330" y="50" width="280" height="26" rx="6" fill="#F7DFF6" stroke="#C387C2"/><text x="470" y="67" font-size="10.5" text-anchor="middle" font-weight="600">Non-RT RIC (&gt;1 s) · hosts rApps</text></g>
+          <g class="onode" data-k="rapp"><rect x="640" y="50" width="120" height="26" rx="6" fill="#fff" stroke="#C387C2" stroke-dasharray="3 2"/><text x="700" y="67" font-size="10" text-anchor="middle">rApps</text></g>
           <!-- A1 / O1 -->
-          <g stroke="#3D4E5C" stroke-width="1.3" marker-end="url(#arr3)">
+          <g stroke="#384E60" stroke-width="1.3" marker-end="url(#arr3)">
             <line x1="470" y1="84" x2="470" y2="128"/>
             <line x1="120" y1="84" x2="120" y2="240"/>
           </g>
-          <text x="480" y="110" font-size="10" fill="#3D4E5C">A1: policies, enrichment, ML models</text>
-          <text x="128" y="150" font-size="10" fill="#3D4E5C">O1: FCAPS mgmt</text>
-          <text x="128" y="163" font-size="10" fill="#3D4E5C">(to all functions)</text>
+          <text x="480" y="110" font-size="10" fill="#384E60">A1: policies, enrichment, ML models</text>
+          <text x="128" y="150" font-size="10" fill="#384E60">O1: FCAPS mgmt</text>
+          <text x="128" y="163" font-size="10" fill="#384E60">(to all functions)</text>
           <!-- Near-RT RIC -->
-          <g class="onode" data-k="nearric"><rect x="330" y="130" width="280" height="52" rx="10" fill="#E4E1F6" stroke="#5A4FBF" stroke-width="1.5"/><text x="470" y="152" font-size="11.5" text-anchor="middle" font-weight="600">Near-RT RIC (10 ms – 1 s)</text><text x="470" y="168" font-size="9.5" text-anchor="middle" fill="#453C99">E2 subscriptions · conflict mediation</text></g>
-          <g class="onode" data-k="xapp"><rect x="640" y="143" width="120" height="26" rx="6" fill="#fff" stroke="#5A4FBF" stroke-dasharray="3 2"/><text x="700" y="160" font-size="10" text-anchor="middle">xApps</text></g>
+          <g class="onode" data-k="nearric"><rect x="330" y="130" width="280" height="52" rx="10" fill="#F7DFF6" stroke="#C387C2" stroke-width="1.5"/><text x="470" y="152" font-size="11.5" text-anchor="middle" font-weight="600">Near-RT RIC (10 ms – 1 s)</text><text x="470" y="168" font-size="9.5" text-anchor="middle" fill="#6B3F78">E2 subscriptions · conflict mediation</text></g>
+          <g class="onode" data-k="xapp"><rect x="640" y="143" width="120" height="26" rx="6" fill="#fff" stroke="#C387C2" stroke-dasharray="3 2"/><text x="700" y="160" font-size="10" text-anchor="middle">xApps</text></g>
           <!-- E2 -->
-          <g stroke="#3D4E5C" stroke-width="1.3" marker-end="url(#arr3)"><line x1="420" y1="182" x2="330" y2="238"/><line x1="520" y1="182" x2="610" y2="238"/></g>
-          <text x="452" y="215" font-size="10" fill="#3D4E5C">E2: report/control</text>
+          <g stroke="#384E60" stroke-width="1.3" marker-end="url(#arr3)"><line x1="420" y1="182" x2="330" y2="238"/><line x1="520" y1="182" x2="610" y2="238"/></g>
+          <text x="452" y="215" font-size="10" fill="#384E60">E2: report/control</text>
           <!-- RAN row -->
-          <g class="onode" data-k="ocu"><rect x="560" y="240" width="180" height="56" rx="10" fill="#DCEEE9" stroke="#0E7C6B" stroke-width="1.4"/><text x="650" y="263" font-size="11.5" text-anchor="middle" font-weight="600">O-CU (CP | UP)</text><text x="650" y="280" font-size="9" text-anchor="middle" fill="#0A5C4F">RRC · PDCP · SDAP</text></g>
-          <g class="onode" data-k="odu"><rect x="230" y="240" width="180" height="56" rx="10" fill="#DCEEE9" stroke="#0E7C6B" stroke-width="1.4"/><text x="320" y="263" font-size="11.5" text-anchor="middle" font-weight="600">O-DU</text><text x="320" y="280" font-size="9" text-anchor="middle" fill="#0A5C4F">RLC · MAC · hi-PHY · &lt;10 ms loops</text></g>
-          <g class="onode" data-k="oru"><rect x="30" y="240" width="130" height="56" rx="10" fill="#F7E4DA" stroke="#C25327" stroke-width="1.4"/><text x="95" y="263" font-size="11.5" text-anchor="middle" font-weight="600">O-RU</text><text x="95" y="280" font-size="9" text-anchor="middle" fill="#8A3A1B">low-PHY · RF</text></g>
-          <g stroke="#3D4E5C" stroke-width="1.3" marker-end="url(#arr3)"><line x1="410" y1="268" x2="560" y2="268"/><line x1="160" y1="268" x2="230" y2="268"/></g>
-          <text x="455" y="262" font-size="10" fill="#3D4E5C">F1</text>
-          <text x="168" y="262" font-size="10" fill="#3D4E5C">Open FH</text>
-          <g class="onode" data-k="cloud"><rect x="230" y="306" width="510" height="20" rx="6" fill="#fff" stroke="#C9D3DB"/><text x="485" y="320" font-size="9.5" text-anchor="middle" fill="#3D4E5C">O-Cloud: COTS servers · Kubernetes · accelerators · PTP timing</text></g>
+          <g class="onode" data-k="ocu"><rect x="560" y="240" width="180" height="56" rx="10" fill="#D4F1D8" stroke="#5CC2C6" stroke-width="1.4"/><text x="650" y="263" font-size="11.5" text-anchor="middle" font-weight="600">O-CU (CP | UP)</text><text x="650" y="280" font-size="9" text-anchor="middle" fill="#075E66">RRC · PDCP · SDAP</text></g>
+          <g class="onode" data-k="odu"><rect x="230" y="240" width="180" height="56" rx="10" fill="#D4F1D8" stroke="#5CC2C6" stroke-width="1.4"/><text x="320" y="263" font-size="11.5" text-anchor="middle" font-weight="600">O-DU</text><text x="320" y="280" font-size="9" text-anchor="middle" fill="#075E66">RLC · MAC · hi-PHY · &lt;10 ms loops</text></g>
+          <g class="onode" data-k="oru"><rect x="30" y="240" width="130" height="56" rx="10" fill="#FFDBBA" stroke="#FF8894" stroke-width="1.4"/><text x="95" y="263" font-size="11.5" text-anchor="middle" font-weight="600">O-RU</text><text x="95" y="280" font-size="9" text-anchor="middle" fill="#A63A4A">low-PHY · RF</text></g>
+          <g stroke="#384E60" stroke-width="1.3" marker-end="url(#arr3)"><line x1="410" y1="268" x2="560" y2="268"/><line x1="160" y1="268" x2="230" y2="268"/></g>
+          <text x="455" y="262" font-size="10" fill="#384E60">F1</text>
+          <text x="168" y="262" font-size="10" fill="#384E60">Open FH</text>
+          <g class="onode" data-k="cloud"><rect x="230" y="306" width="510" height="20" rx="6" fill="#fff" stroke="#D2D8D9"/><text x="485" y="320" font-size="9.5" text-anchor="middle" fill="#384E60">O-Cloud: COTS servers · Kubernetes · accelerators · PTP timing</text></g>
         </svg>
         <div class="detail" id="oranDetail"><b>Click a block.</b> Note the two control-loop speeds: rApps think in minutes-to-days (policy, training); xApps act in 10 ms–1 s (per-UE steering). Anything faster lives inside the O-DU itself, beyond the RIC's reach.</div>
       </div>
@@ -1158,7 +1164,7 @@ Connected:  measurement report → HO decision → prep over Xn → RRC Reconfig
   </table>
 
   <div class="widget">
-    <header><span class="wtag">Widget 08</span><h4>Digital Twin Network Simulator</h4><span class="sub">break things safely</span></header>
+    <header><span class="wtag">Widget 8</span><h4>Digital Twin Network Simulator</h4><span class="sub">break things safely</span></header>
     <div class="wbody">
       <div class="wctl">
         <div class="ctl"><label>Traffic scenario</label>
@@ -1192,7 +1198,7 @@ Connected:  measurement report → HO decision → prep over Xn → RRC Reconfig
   <h2>Twin Sandbox: Test It Before You Touch the Network</h2>
 
   <h3>Intuition</h3>
-  <p>Widget 08 shows what a network twin can <strong>monitor</strong>. This sandbox shows what a twin is <em>for</em>: testing a candidate change virtually, comparing it with the deployed baseline, exploring uncertainty, and deciding whether to deploy. The radio model underneath is deliberately simple and fully stated in the assumptions block — the lesson here is the <strong>workflow</strong>: deployed baseline → candidate scenario → forecast deltas → deploy or discard → repeat.</p>
+  <p>Widget 8 shows what a network twin can <strong>monitor</strong>. This sandbox shows what a twin is <em>for</em>: testing a candidate change virtually, comparing it with the deployed baseline, exploring uncertainty, and deciding whether to deploy. The radio model underneath is deliberately simple and fully stated in the assumptions block — the lesson here is the <strong>workflow</strong>: deployed baseline → candidate scenario → forecast deltas → deploy or discard → repeat.</p>
 
 <div class="widget" id="wTwinSandbox">
   <header><span class="wtag">Twin sandbox</span><h4>Digital twin: test it before you touch the network</h4><span class="sub">deployed → candidate → deploy</span></header>
@@ -1218,12 +1224,12 @@ Connected:  measurement report → HO decision → prep over Xn → RRC Reconfig
     <div class="wout">
       <canvas id="twMap" width="640" height="420"></canvas>
       <div class="legend">
-        <span><i style="background:#101B26;border-radius:50%"></i>site (3-sector)</span>
-        <span><i style="background:transparent;border:1.5px solid #0E7C6B;border-radius:50%"></i>nominal cell radius</span>
-        <span><i style="background:#DCEEE9;border:1px solid #0E7C6B"></i>stronger coverage</span>
-        <span><i style="background:#F7E4DA;border:1px solid #C25327"></i>weak edge / coverage risk</span>
-        <span><i style="background:#E4E1F6;border:1px solid #5A4FBF"></i>congestion hotspot</span>
-        <span><i style="background:transparent;border:1.5px dashed #C25327"></i>failure stress</span>
+        <span><i style="background:#172F43;border-radius:50%"></i>site (3-sector)</span>
+        <span><i style="background:transparent;border:1.5px solid #5CC2C6;border-radius:50%"></i>nominal cell radius</span>
+        <span><i style="background:#D4F1D8;border:1px solid #5CC2C6"></i>stronger coverage</span>
+        <span><i style="background:#FFDBBA;border:1px solid #FF8894"></i>weak edge / coverage risk</span>
+        <span><i style="background:#F7DFF6;border:1px solid #C387C2"></i>congestion hotspot</span>
+        <span><i style="background:transparent;border:1.5px dashed #FF8894"></i>failure stress</span>
       </div>
 
       <div class="dtwin-grp">Deployed vs candidate — the twin loop</div>
@@ -1345,7 +1351,7 @@ Levers: symbol muting (µs) → channel/carrier shutdown (s–min)
         → mMIMO element muting 64→32→16 → deep sleep (min–h) → site off</div>
 
   <div class="widget">
-    <header><span class="wtag">Widget 09</span><h4>Energy Optimization Simulator</h4><span class="sub">watts vs coverage vs capacity</span></header>
+    <header><span class="wtag">Widget 9</span><h4>Energy Optimization Simulator</h4><span class="sub">watts vs coverage vs capacity</span></header>
     <div class="wbody">
       <div class="wctl">
         <div class="ctl"><label>Traffic load <output id="enLoadO">35%</output></label><input type="range" id="enLoad" min="0" max="100" value="35"></div>
@@ -1711,21 +1717,21 @@ initWidget('coverageCapacity',()=>{
      const act=clamp(st.users*st.dem/(st.n*st.bw*P.ACT_DIV),0.15,1); // neighbour activity
      const sinr=best-lin2dB(ilin*act*P.INTF_COUP+dB2lin(nF));
      let c;
-     if(best<P.RSRP_EDGE){c='#3a3f45';}
+     if(best<P.RSRP_EDGE){c='#384E60';}
      else{covered++;seSum+=SE(sinr);seN++;
-       c=sinr>P.SINR_GOOD?'#0E7C6B':sinr>P.SINR_OK?'#E7C46B':'#C25327';}
+       c=sinr>P.SINR_GOOD?'#5CC2C6':sinr>P.SINR_OK?'#FFDBBA':'#FF8894';}
      ctx.fillStyle=c;ctx.globalAlpha=0.85;ctx.fillRect(x,y,cell,cell);ctx.globalAlpha=1;}
    const seAvg=seN?seSum/seN:0;
    const cap=st.bw*seAvg*P.SE_EFF; // Mbps/cell incl. overhead + layer average
    const load=st.users*st.dem*P.BUSY/(st.n*cap); // busy-hour simultaneous activity
-   sites.forEach((s,i)=>{ctx.fillStyle='#101B26';ctx.beginPath();ctx.arc(s[0],s[1],5,0,TAU);ctx.fill();
-     if(load>P.LOAD_HOT){ctx.strokeStyle='#5A4FBF';ctx.lineWidth=3;ctx.beginPath();ctx.arc(s[0],s[1],11,0,TAU);ctx.stroke();}});
+   sites.forEach((s,i)=>{ctx.fillStyle='#172F43';ctx.beginPath();ctx.arc(s[0],s[1],5,0,TAU);ctx.fill();
+     if(load>P.LOAD_HOT){ctx.strokeStyle='#C387C2';ctx.lineWidth=3;ctx.beginPath();ctx.arc(s[0],s[1],11,0,TAU);ctx.stroke();}});
    const cov=100*covered/tot;
    $('ccCov').textContent=cov.toFixed(0)+'%';
    $('ccCap').textContent=cap.toFixed(0)+' Mbps';
    $('ccLoad').textContent=(load*100).toFixed(0)+'%';
    $('ccVerdict').textContent=cov<P.COV_MIN?'coverage':load>P.LOAD_HOT?'capacity':'balanced';
-   $('ccVerdict').style.color=cov<P.COV_MIN?'#C25327':load>P.LOAD_HOT?'#5A4FBF':'#0E7C6B';
+   $('ccVerdict').style.color=cov<P.COV_MIN?'#A63A4A':load>P.LOAD_HOT?'#6B3F78':'#075E66';
  }
  seg('ccBand',v=>{st.f=+v;$('ccBandO').textContent=v<1?'700 MHz':v+' GHz';draw();});
  bindSliders(st,[
@@ -1766,21 +1772,21 @@ initWidget('beamforming',()=>{
    const cx=70,cy=H/2,R=Math.min(W-cx-30,H/2-14);
    const elemG=P.ELEM_G,arrG=10*Math.log10(st.N),tiltPen=Math.abs(st.tilt-P.TILT_REF)*P.TILT_PEN;
    // grid arcs
-   ctx.strokeStyle='#E3E9ED';ctx.lineWidth=1;
+   ctx.strokeStyle='#D2D8D9';ctx.lineWidth=1;
    [-40,-30,-20,-10,0].forEach(g=>{const r=R*(g+45)/45;ctx.beginPath();ctx.arc(cx,cy,r,-Math.PI/2,Math.PI/2);ctx.stroke();});
    // pattern
    ctx.beginPath();
    for(let a=-88;a<=88;a+=0.5){const g=clamp(AFdB(a,st.steer,st.N),-45,0);const r=R*(g+45)/45;
      const x=cx+r*Math.cos(a*Math.PI/180),y=cy+r*Math.sin(a*Math.PI/180);a===-88?ctx.moveTo(x,y):ctx.lineTo(x,y);}
-   ctx.closePath();ctx.fillStyle='rgba(14,124,107,.22)';ctx.fill();ctx.strokeStyle='#0E7C6B';ctx.lineWidth=2;ctx.stroke();
+   ctx.closePath();ctx.fillStyle='rgba(92,194,198,.30)';ctx.fill();ctx.strokeStyle='#5CC2C6';ctx.lineWidth=2;ctx.stroke();
    // BS
-   ctx.fillStyle='#101B26';ctx.fillRect(cx-6,cy-18,7,36);
+   ctx.fillStyle='#172F43';ctx.fillRect(cx-6,cy-18,7,36);
    // user & interferer rays
    function ray(ang,col,lab){const x=cx+(R+16)*Math.cos(ang*Math.PI/180),y=cy+(R+16)*Math.sin(ang*Math.PI/180);
      ctx.strokeStyle=col;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(x,y);ctx.stroke();ctx.setLineDash([]);
      ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,6,0,TAU);ctx.fill();
      ctx.font='11px IBM Plex Mono';ctx.fillText(lab,x-10,y-10);}
-   ray(st.user,'#101B26','UE');ray(st.int,'#C25327','INT');
+   ray(st.user,'#172F43','UE');ray(st.int,'#FF8894','INT');
    // link math
    const gU=AFdB(st.user,st.steer,st.N)+arrG+elemG-tiltPen;
    const gI=AFdB(st.int,st.steer,st.N)+arrG+elemG-tiltPen;
@@ -1794,7 +1800,7 @@ initWidget('beamforming',()=>{
    $('bfHpbw').textContent=hp.toFixed(1)+'°';
    $('bfSinr').textContent=sinr.toFixed(1)+' dB';
    $('bfTput').textContent=(SE(sinr)*P.TPUT_K).toFixed(0)+' Mbps';
-   ctx.font='11px IBM Plex Mono';ctx.fillStyle='#3D4E5C';
+   ctx.font='11px IBM Plex Mono';ctx.fillStyle='#384E60';
    ctx.fillText('sidelobes: energy you leak — and interference you admit',cx+10,H-8);
  }
  seg('bfBand',v=>{st.f=+v;$('bfBandO').textContent=v<1?'700 MHz':v+' GHz';draw();});
@@ -1837,31 +1843,31 @@ initWidget('linkAdaptation',()=>{
    $('laTput').textContent=tput>1000?(tput/1000).toFixed(2)+' Gbps':tput.toFixed(0)+' Mbps';
    $('laBler').textContent=bler.toFixed(0)+'%';
    const rob=bler>22?'fragile':back>3||st.int>6?'margin-eating':'solid';
-   $('laRob').textContent=rob;$('laRob').style.color=rob==='fragile'?'#C25327':rob==='solid'?'#0E7C6B':'#8A6A1B';
+   $('laRob').textContent=rob;$('laRob').style.color=rob==='fragile'?'#A63A4A':rob==='solid'?'#075E66':'#8A5A1F';
    // chart: SE vs SINR
    const W=cv.lw,H=cv.lh,x0=46,y0=H-34,x1=W-16,y1=14;
    ctx.clearRect(0,0,W,H);
    const X=s=>x0+(s+8)/(40)*(x1-x0), Y=v=>y0-(v/8)*(y0-y1);
-   ctx.strokeStyle='#C9D3DB';ctx.strokeRect(x0,y1,x1-x0,y0-y1);
-   ctx.font='10px IBM Plex Mono';ctx.fillStyle='#8a97a1';
+   ctx.strokeStyle='#D2D8D9';ctx.strokeRect(x0,y1,x1-x0,y0-y1);
+   ctx.font='10px IBM Plex Mono';ctx.fillStyle='#ADB5BB';
    for(let s=-8;s<=32;s+=8){ctx.fillText(s,X(s)-6,y0+14);}
    ctx.fillText('SINR (dB) →',x1-80,y0+26);ctx.save();ctx.translate(14,y0-40);ctx.rotate(-Math.PI/2);ctx.fillText('SE b/s/Hz',0,0);ctx.restore();
    // Shannon
-   ctx.strokeStyle='#5A4FBF';ctx.setLineDash([5,4]);ctx.beginPath();
+   ctx.strokeStyle='#C387C2';ctx.setLineDash([5,4]);ctx.beginPath();
    for(let s=-8;s<=32;s+=0.5){const v=Math.log2(1+dB2lin(s));s===-8?ctx.moveTo(X(s),Y(Math.min(v,8))):ctx.lineTo(X(s),Y(Math.min(v,8)));}
    ctx.stroke();ctx.setLineDash([]);
-   ctx.fillStyle='#5A4FBF';ctx.fillText('Shannon',X(24)+4,Y(Math.log2(1+dB2lin(26)))-6);
+   ctx.fillStyle='#6B3F78';ctx.fillText('Shannon',X(24)+4,Y(Math.log2(1+dB2lin(26)))-6);
    // MCS staircase
-   ctx.strokeStyle='#0E7C6B';ctx.lineWidth=2;ctx.beginPath();
+   ctx.strokeStyle='#5CC2C6';ctx.lineWidth=2;ctx.beginPath();
    for(let k=0;k<MCS.length;k++){const a=MCS[k].req,b=k<MCS.length-1?MCS[k+1].req:32;
      ctx.moveTo(X(a),Y(MCS[k].se));ctx.lineTo(X(b),Y(MCS[k].se));if(k<MCS.length-1)ctx.lineTo(X(b),Y(MCS[k+1].se));}
    ctx.stroke();ctx.lineWidth=1;
    // raw vs effective SINR markers
-   ctx.strokeStyle='#C25327';ctx.beginPath();ctx.moveTo(X(eff),y0);ctx.lineTo(X(eff),y1);ctx.stroke();
-   ctx.fillStyle='#C25327';ctx.fillText('effective',X(eff)+4,y1+12);
-   ctx.strokeStyle='#8a97a1';ctx.setLineDash([2,3]);ctx.beginPath();ctx.moveTo(X(st.sinr),y0);ctx.lineTo(X(st.sinr),y1);ctx.stroke();ctx.setLineDash([]);
-   ctx.fillStyle='#8a97a1';ctx.fillText('reported',X(st.sinr)+4,y1+26);
-   ctx.fillStyle='#101B26';ctx.beginPath();ctx.arc(X(eff),Y(sel.se),5,0,TAU);ctx.fill();
+   ctx.strokeStyle='#FF8894';ctx.beginPath();ctx.moveTo(X(eff),y0);ctx.lineTo(X(eff),y1);ctx.stroke();
+   ctx.fillStyle='#A63A4A';ctx.fillText('effective',X(eff)+4,y1+12);
+   ctx.strokeStyle='#ADB5BB';ctx.setLineDash([2,3]);ctx.beginPath();ctx.moveTo(X(st.sinr),y0);ctx.lineTo(X(st.sinr),y1);ctx.stroke();ctx.setLineDash([]);
+   ctx.fillStyle='#506274';ctx.fillText('reported',X(st.sinr)+4,y1+26);
+   ctx.fillStyle='#172F43';ctx.beginPath();ctx.arc(X(eff),Y(sel.se),5,0,TAU);ctx.fill();
  }
  bindSliders(st,[
   ['laSinr','sinr','laSinrO',v=>v+' dB'],
@@ -1877,7 +1883,7 @@ initWidget('linkAdaptation',()=>{
 /* ============================== W05 scheduler ============================== */
 initWidget('scheduler',()=>{
  const cv=$('schCanvas'),ctx=setupCanvas(cv,()=>draw());
- const COLS=['#0E7C6B','#5A4FBF','#C25327','#2E86AB','#8A6A1B','#B33771','#4A6B3C','#7A4A2B','#3C6E71','#9A4FBF','#5C7A1B','#71453C'];
+ const COLS=['#5CC2C6','#C387C2','#FF8894','#5EA8E6','#FA85B9','#88AED2','#FFACA8','#A1E0DD','#ADB5BB','#A4E9FF','#FFDBBA','#D4F1D8']; // hsafi.com palette, strongest first
  const st={pol:'pf',N:6,edge:2,urllc:0,load:2};
  const P={
    RB:20,                // resource-block groups per TTI (display granularity)
@@ -1915,19 +1921,19 @@ initWidget('scheduler',()=>{
    const W=cv.lw,H=cv.lh;ctx.clearRect(0,0,W,H);
    // grid
    const gw=8,gh=10,gx=10,gy=18;
-   ctx.font='10px IBM Plex Mono';ctx.fillStyle='#8a97a1';
+   ctx.font='10px IBM Plex Mono';ctx.fillStyle='#506274';
    ctx.fillText('freq →  (RB groups)   time →',gx,12);
-   hist.forEach((col,ti)=>col.forEach((u,r)=>{ctx.fillStyle=u===-2?'#101B26':u<0?'#EDF1F4':COLS[u%12];
+   hist.forEach((col,ti)=>col.forEach((u,r)=>{ctx.fillStyle=u===-2?'#172F43':u<0?'#F3F5F5':COLS[u%12];
      ctx.fillRect(gx+ti*gw,gy+r*gh,gw-1,gh-1);}));
-   if(st.urllc){ctx.fillStyle='#101B26';ctx.fillText('■ = URLLC mini-slot pre-emption',gx,gy+20*gh+14);}
+   if(st.urllc){ctx.fillStyle='#172F43';ctx.fillText('■ = URLLC mini-slot pre-emption',gx,gy+20*gh+14);}
    // bars
    const bx=420,bw=190;
-   ctx.fillStyle='#8a97a1';ctx.fillText('avg throughput per user',bx,12);
+   ctx.fillStyle='#506274';ctx.fillText('avg throughput per user',bx,12);
    const mx=Math.max(...users.map(u=>u.tput),0.1);
    users.forEach((u,i)=>{const y=gy+i*24;
      ctx.fillStyle=COLS[i%12];ctx.fillRect(bx,y,bw*u.tput/mx,14);
-     ctx.fillStyle='#3D4E5C';ctx.fillText('U'+(i+1)+(u.edge?' (edge)':''),bx,y+11<gy+11?y:y+11);
-     ctx.fillStyle='#101B26';ctx.fillText((u.tput*10).toFixed(1),bx+bw*u.tput/mx+4,y+11);});
+     ctx.fillStyle='#384E60';ctx.fillText('U'+(i+1)+(u.edge?' (edge)':''),bx,y+11<gy+11?y:y+11);
+     ctx.fillStyle='#172F43';ctx.fillText((u.tput*10).toFixed(1),bx+bw*u.tput/mx+4,y+11);});
    const cell=users.reduce((s,u)=>s+u.tput,0);
    const jain=Math.pow(users.reduce((s,u)=>s+u.tput,0),2)/(users.length*users.reduce((s,u)=>s+u.tput*u.tput,0)+1e-9);
    $('schCell').textContent=(cell*10).toFixed(0)+' Mbps';
@@ -1985,24 +1991,24 @@ initWidget('handover',()=>{
    const W=cv.lw,H=cv.lh;ctx.clearRect(0,0,W,H);
    const x0=40,x1=W-14,y0=H-56,y1=14;
    const X=i=>x0+i/(n-1)*(x1-x0), Y=r=>y0-(r+125)/70*(y0-y1);
-   ctx.strokeStyle='#C9D3DB';ctx.strokeRect(x0,y1,x1-x0,y0-y1);
-   ctx.font='10px IBM Plex Mono';ctx.fillStyle='#8a97a1';
-   [-70,-90,-110].forEach(r=>{ctx.fillText(r,6,Y(r)+3);ctx.strokeStyle='#EDF1F4';ctx.beginPath();ctx.moveTo(x0,Y(r));ctx.lineTo(x1,Y(r));ctx.stroke();});
-   const cols=['#0E7C6B','#5A4FBF','#C25327','#2E86AB'];
+   ctx.strokeStyle='#D2D8D9';ctx.strokeRect(x0,y1,x1-x0,y0-y1);
+   ctx.font='10px IBM Plex Mono';ctx.fillStyle='#ADB5BB';
+   [-70,-90,-110].forEach(r=>{ctx.fillText(r,6,Y(r)+3);ctx.strokeStyle='#F3F5F5';ctx.beginPath();ctx.moveTo(x0,Y(r));ctx.lineTo(x1,Y(r));ctx.stroke();});
+   const cols=['#5CC2C6','#C387C2','#FF8894','#5EA8E6'];
    rs.forEach((a,ci)=>{ctx.strokeStyle=cols[ci];ctx.globalAlpha=0.75;ctx.beginPath();
      for(let i=0;i<n;i++){const x=X(i),y=Y(clamp(a[i],-125,-55));i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();ctx.globalAlpha=1;});
    // serving band
    for(let i=0;i<n;i++){ctx.fillStyle=cols[serving[i]];ctx.fillRect(X(i),y0+8,(x1-x0)/n+1,12);}
-   ctx.fillStyle='#3D4E5C';ctx.fillText('serving cell →',x0,y0+34);
+   ctx.fillStyle='#384E60';ctx.fillText('serving cell →',x0,y0+34);
    ctx.fillText('RSRP (dBm) vs position — RLF zone below −114',x0+110,y0+34);
-   events.forEach(e=>{ctx.strokeStyle='#101B26';ctx.beginPath();ctx.moveTo(X(e.i),y0);ctx.lineTo(X(e.i),y1);ctx.setLineDash([3,3]);ctx.stroke();ctx.setLineDash([]);});
+   events.forEach(e=>{ctx.strokeStyle='#172F43';ctx.beginPath();ctx.moveTo(X(e.i),y0);ctx.lineTo(X(e.i),y1);ctx.setLineDash([3,3]);ctx.stroke();ctx.setLineDash([]);});
    $('hoCount').textContent=events.length;
    $('hoPp').textContent=pp;
    $('hoFail').textContent=failPct.toFixed(0)+'%';
-   $('hoFail').style.color=failPct>30?'#C25327':'#0E7C6B';
+   $('hoFail').style.color=failPct>30?'#A63A4A':'#075E66';
    const verdict=pp>1?'too twitchy':failPct>30?'too sticky':'well tuned';
    $('hoVerdict').textContent=verdict;
-   $('hoVerdict').style.color=verdict==='well tuned'?'#0E7C6B':'#C25327';
+   $('hoVerdict').style.color=verdict==='well tuned'?'#075E66':'#A63A4A';
  }
  bindSliders(st,[
   ['hoSpd','v','hoSpdO',v=>v+' km/h'],
@@ -2052,19 +2058,19 @@ initWidget('digitalTwin',()=>{
  function draw(){
    const {sites,holes}=step();
    const W=cv.lw,H=cv.lh;ctx.clearRect(0,0,W,H);
-   ctx.fillStyle='#F7FAFB';ctx.fillRect(0,0,W,H);
+   ctx.fillStyle='#F9FAFA';ctx.fillRect(0,0,W,H);
    // coverage
    sites.forEach(s=>{const util=s.load/s.cap;
-     const col=util>0.9?'#5A4FBF':util>0.65?'#E7C46B':'#0E7C6B';
+     const col=util>0.9?'#C387C2':util>0.65?'#FFDBBA':'#5CC2C6';
      ctx.globalAlpha=0.13;ctx.fillStyle=col;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,TAU);ctx.fill();ctx.globalAlpha=1;
      ctx.strokeStyle=col;ctx.lineWidth=util>0.9?3:1.4;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,TAU);ctx.stroke();ctx.lineWidth=1;
-     ctx.fillStyle='#101B26';ctx.beginPath();ctx.arc(s.x,s.y,s.macro?6:4,0,TAU);ctx.fill();
+     ctx.fillStyle='#172F43';ctx.beginPath();ctx.arc(s.x,s.y,s.macro?6:4,0,TAU);ctx.fill();
      ctx.font='10px IBM Plex Mono';ctx.fillText(s.id+' '+(util*100).toFixed(0)+'%',s.x+8,s.y-6);});
    // failed site marker
-   if(st.fail>=0){const p=MACRO[st.fail];ctx.strokeStyle='#C25327';ctx.lineWidth=2;
+   if(st.fail>=0){const p=MACRO[st.fail];ctx.strokeStyle='#FF8894';ctx.lineWidth=2;
      ctx.beginPath();ctx.moveTo(p[0]-9,p[1]-9);ctx.lineTo(p[0]+9,p[1]+9);ctx.moveTo(p[0]+9,p[1]-9);ctx.lineTo(p[0]-9,p[1]+9);ctx.stroke();ctx.lineWidth=1;
-     ctx.font='10px IBM Plex Mono';ctx.fillStyle='#C25327';ctx.fillText('FAILED',p[0]-18,p[1]+22);}
-   users.forEach(u=>{ctx.fillStyle=u.hole?'#101B26':'#3D4E5C';ctx.globalAlpha=u.hole?1:0.55;
+     ctx.font='10px IBM Plex Mono';ctx.fillStyle='#A63A4A';ctx.fillText('FAILED',p[0]-18,p[1]+22);}
+   users.forEach(u=>{ctx.fillStyle=u.hole?'#172F43':'#384E60';ctx.globalAlpha=u.hole?1:0.55;
      ctx.beginPath();ctx.arc(u.x,u.y,u.hole?3.4:2.4,0,TAU);ctx.fill();ctx.globalAlpha=1;});
    const cong=sites.filter(s=>s.load/s.cap>0.9).length;
    const good=users.filter(u=>!u.hole&&u.srv&&u.srv.load/u.srv.cap<0.9).length;
@@ -2073,7 +2079,7 @@ initWidget('digitalTwin',()=>{
    $('dtHole').textContent=holes;
    $('dtQoe').textContent=qoe.toFixed(0)+'%';
    const risk=qoe>85?'low':qoe>60?'elevated':'high';
-   $('dtRisk').textContent=risk;$('dtRisk').style.color=risk==='low'?'#0E7C6B':risk==='high'?'#C25327':'#8A6A1B';
+   $('dtRisk').textContent=risk;$('dtRisk').style.color=risk==='low'?'#075E66':risk==='high'?'#A63A4A':'#8A5A1F';
    // recommendations
    const recs=[];
    if(st.fail>=0)recs.push('compensate S'+(st.fail+1)+' outage: uptilt neighbors + temporary power boost, prioritize repair (impact: '+holes+' users uncovered)');
@@ -2133,9 +2139,9 @@ initWidget('energy',()=>{
    $('enPwr').textContent=P.toFixed(0)+' W';
    $('enSave').textContent=save.toFixed(0)+'%';
    $('enCap').textContent=head>0?'+'+(head/capMax*100).toFixed(0)+'%':'DEFICIT';
-   $('enCap').style.color=head>0?'#0E7C6B':'#C25327';
+   $('enCap').style.color=head>0?'#075E66':'#A63A4A';
    $('enRiskV').textContent=riskL;
-   $('enRiskV').style.color=riskL==='low'?'#0E7C6B':riskL==='high'?'#C25327':'#8A6A1B';
+   $('enRiskV').style.color=riskL==='low'?'#075E66':riskL==='high'?'#A63A4A':'#8A5A1F';
    $('enAntO').textContent=antN;
    // stacked bar
    const W=cv.lw,H=cv.lh;ctx.clearRect(0,0,W,H);
@@ -2143,15 +2149,15 @@ initWidget('energy',()=>{
    const stat=st.car*Pb*((st.cov===1?Math.max(sleepF,PAR.COV_FLOOR):sleepF))*PAR.OH;
    const dyn=P-Math.min(stat,P);
    ctx.font='12px IBM Plex Mono';
-   ctx.fillStyle='#3D4E5C';ctx.fillText('this policy',20,y+h/2+4);
-   ctx.fillStyle='#101B26';ctx.fillRect(x0,y,bw2*Math.min(stat,P)/Pmax,h);
-   ctx.fillStyle='#0E7C6B';ctx.fillRect(x0+bw2*Math.min(stat,P)/Pmax,y,bw2*dyn/Pmax,h);
-   ctx.fillStyle='#101B26';ctx.fillText(P.toFixed(0)+' W',x0+bw2*P/Pmax+8,y+h/2+4);
-   ctx.fillStyle='#3D4E5C';ctx.fillText('all-on max',20,y+h+46);
-   ctx.strokeStyle='#8a97a1';ctx.setLineDash([4,3]);ctx.strokeRect(x0,y+h+22,bw2,36);ctx.setLineDash([]);
+   ctx.fillStyle='#384E60';ctx.fillText('this policy',20,y+h/2+4);
+   ctx.fillStyle='#172F43';ctx.fillRect(x0,y,bw2*Math.min(stat,P)/Pmax,h);
+   ctx.fillStyle='#5CC2C6';ctx.fillRect(x0+bw2*Math.min(stat,P)/Pmax,y,bw2*dyn/Pmax,h);
+   ctx.fillStyle='#172F43';ctx.fillText(P.toFixed(0)+' W',x0+bw2*P/Pmax+8,y+h/2+4);
+   ctx.fillStyle='#384E60';ctx.fillText('all-on max',20,y+h+46);
+   ctx.strokeStyle='#ADB5BB';ctx.setLineDash([4,3]);ctx.strokeRect(x0,y+h+22,bw2,36);ctx.setLineDash([]);
    ctx.fillText(Pmax.toFixed(0)+' W',x0+bw2+8,y+h+45);
-   ctx.fillStyle='#101B26';ctx.fillRect(x0,H-32,12,10);ctx.fillStyle='#3D4E5C';ctx.fillText('load-independent (the enemy)',x0+18,H-23);
-   ctx.fillStyle='#0E7C6B';ctx.fillRect(x0+280,H-32,12,10);ctx.fillStyle='#3D4E5C';ctx.fillText('traffic-proportional',x0+298,H-23);
+   ctx.fillStyle='#172F43';ctx.fillRect(x0,H-32,12,10);ctx.fillStyle='#384E60';ctx.fillText('load-independent (the enemy)',x0+18,H-23);
+   ctx.fillStyle='#5CC2C6';ctx.fillRect(x0+280,H-32,12,10);ctx.fillStyle='#384E60';ctx.fillText('traffic-proportional',x0+298,H-23);
  }
  seg('enSleep',v=>{st.sleep=+v;draw();});
  seg('enCov',v=>{st.cov=+v;$('enCovO').textContent=+v?'strict':'relaxed';draw();});
@@ -2171,32 +2177,33 @@ initWidget('evolutionMap',()=>{
  const cv=$('evCanvas'),ctx=setupCanvas(cv,()=>draw(lastSel));
  const gens=['4G LTE','5G R15/16','R17','5G-A R18/19','6G R21+'];
  const tracks=[
-  {name:'Spectrum',col:'#C25327',cells:[
+  {name:'Spectrum',col:'#FF8894',cells:[
    '≤2.6 GHz, 20 MHz carriers, CA to ~100 MHz','FR1 to 7.1 GHz + FR2 mmWave; 100–400 MHz carriers; DSS bridges LTE','FR2-2 to 71 GHz (960 kHz SCS); NTN bands','FR3 (7–24 GHz) studies; UL enhancements attack the TDD bottleneck; SBFD study','7–15 GHz golden band as workhorse; sub-THz for short-range/backhaul; shared sensing spectrum']},
-  {name:'MIMO / antennas',col:'#0E7C6B',cells:[
+  {name:'MIMO / antennas',col:'#5CC2C6',cells:[
    '2–8 ports, codebook feedback','Massive MIMO mainstream: 32/64TR, SRS reciprocity, MU-MIMO, FR2 beam mgmt','More layers, multi-panel UE, mTRP','Coherent multi-TRP, UL 8 layers, AI-assisted CSI/beam prediction','Giant arrays @ FR3; cell-free/distributed MIMO candidate; RIS niche']},
-  {name:'Latency & duplex',col:'#2E86AB',cells:[
+  {name:'Latency & duplex',col:'#5EA8E6',cells:[
    '~10–20 ms; 1 ms TTI; FDD-centric','Mini-slots, flexible TDD, URLLC toolbox → ~1 ms','IIoT determinism, TSN integration','XR-aware scheduling; SBFD study to soften TDD; L1/L2 mobility (LTM)','0.1 ms targets; full-duplex ambitions; deterministic 3D networking']},
-  {name:'AI / ML',col:'#5A4FBF',cells:[
+  {name:'AI / ML',col:'#C387C2',cells:[
    'SON rules (ANR, MRO heuristics)','Data-driven rApps emerge; NWDAF in core; O-RAN RIC defined','ML for positioning studies; RIC ecosystems in trials','AI/ML air interface standardized: CSI compression, beam prediction, positioning; AI-RAN compute convergence','AI-native: learning inside every loop; twins as training gyms; intent-driven networks']},
-  {name:'Sensing (ISAC)',col:'#8A6A1B',cells:[
+  {name:'Sensing (ISAC)',col:'#FA85B9',cells:[
    '—','Precise positioning (PRS) as a service','cm-level positioning enhancements','ISAC channel-model & use-case study items (Rel-19)','Sensing-native: network as multistatic radar; sensing KPIs beside throughput']},
-  {name:'Architecture',col:'#101B26',cells:[
+  {name:'Architecture',col:'#172F43',cells:[
    'Monolithic eNB + EPC','gNB split CU/DU/RU; SBA core; NSA→SA; slicing; O-RAN interfaces','Edge-native, RedCap, NTN integrated','vRAN/Cloud RAN mainstream; energy (NES) first-class; eRedCap; ambient IoT study','Cloud-native by default; compute-network convergence; NTN as peer layer; subnetworks']}];
+ const EV_INK={'#FF8894':'#A63A4A','#5CC2C6':'#075E66','#5EA8E6':'#22547A','#C387C2':'#6B3F78','#FA85B9':'#9C2F63'}; // text-safe inks for track names
  const nodes=[];let lastSel=null;
  function draw(sel){lastSel=sel;
    const W=cv.lw,H=cv.lh;ctx.clearRect(0,0,W,H);nodes.length=0;
    const x0=150,x1=W-30,rowH=(H-70)/tracks.length;
    ctx.font='11px IBM Plex Mono';
    gens.forEach((g,i)=>{const x=x0+i*(x1-x0)/(gens.length-1);
-     ctx.fillStyle='#3D4E5C';ctx.textAlign='center';ctx.fillText(g,x,20);ctx.textAlign='left';
-     ctx.strokeStyle='#EDF1F4';ctx.beginPath();ctx.moveTo(x,30);ctx.lineTo(x,H-24);ctx.stroke();});
+     ctx.fillStyle='#384E60';ctx.textAlign='center';ctx.fillText(g,x,20);ctx.textAlign='left';
+     ctx.strokeStyle='#F3F5F5';ctx.beginPath();ctx.moveTo(x,30);ctx.lineTo(x,H-24);ctx.stroke();});
    tracks.forEach((tr,ti)=>{const y=52+ti*rowH+rowH/2;
-     ctx.fillStyle=tr.col;ctx.font='600 11px IBM Plex Mono';ctx.fillText(tr.name,12,y+4);ctx.font='11px IBM Plex Mono';
-     ctx.strokeStyle=tr.col;ctx.globalAlpha=0.35;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();ctx.globalAlpha=1;ctx.lineWidth=1;
+     ctx.fillStyle=EV_INK[tr.col]||'#172F43';ctx.font='600 11px IBM Plex Mono';ctx.fillText(tr.name,12,y+4);ctx.font='11px IBM Plex Mono';
+     ctx.strokeStyle=tr.col;ctx.globalAlpha=0.75;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();ctx.globalAlpha=1;ctx.lineWidth=1;
      gens.forEach((g,gi)=>{const x=x0+gi*(x1-x0)/(gens.length-1);
        const isSel=sel&&sel.t===ti&&sel.g===gi;const dead=tr.cells[gi]==='—';
-       ctx.fillStyle=dead?'#EDF1F4':isSel?tr.col:'#fff';
+       ctx.fillStyle=dead?'#F3F5F5':isSel?tr.col:'#fff';
        ctx.strokeStyle=tr.col;ctx.lineWidth=isSel?3:1.6;
        ctx.beginPath();ctx.arc(x,y,isSel?10:7,0,TAU);ctx.fill();ctx.stroke();ctx.lineWidth=1;
        nodes.push({x,y,t:ti,g:gi});});});
@@ -2205,7 +2212,7 @@ initWidget('evolutionMap',()=>{
    const x=(e.clientX-r.left)*cv.lw/r.width,y=(e.clientY-r.top)*cv.lh/r.height;
    let best=null,bd=400;nodes.forEach(n=>{const d=(n.x-x)**2+(n.y-y)**2;if(d<bd){bd=d;best=n;}});
    if(best){draw(best);const tr=tracks[best.t];
-     $('evDetail').innerHTML='<b style="color:'+tr.col+'">'+tr.name+' · '+gens[best.g]+'</b><br>'+tr.cells[best.g];}});
+     $('evDetail').innerHTML='<b style="color:'+(EV_INK[tr.col]||'#172F43')+'">'+tr.name+' · '+gens[best.g]+'</b><br>'+tr.cells[best.g];}});
  draw(null);
 });
 
@@ -2717,8 +2724,9 @@ initWidget('twinSandbox',()=>{
 
  /* ---- top-down map: a VIEW of DTWIN.evaluateState output, no model math ---- */
  const MAP_COL={
-  bg:'#E8ECEF',line:'#C9D3DB',ink:'#101B26',ink2:'#3D4E5C',hot:'#5A4FBF',
-  tint:{low:'#0E7C6B',medium:'#C79616',high:'#C25327'}
+  bg:'#E9EDED',line:'#D2D8D9',ink:'#172F43',ink2:'#384E60',hot:'#C387C2',
+  tint:{low:'#5CC2C6',medium:'#FFDBBA',high:'#FF8894'},       // hsafi.com palette (fills)
+  text:{hot:'#6B3F78',high:'#A63A4A'}                           // derived dark inks for small labels
  };
  function drawMap(o,base){
   const W=cv.lw,H=cv.lh;ctx.clearRect(0,0,W,H);
@@ -2745,7 +2753,7 @@ initWidget('twinSandbox',()=>{
   sites.forEach(p=>{
     ctx.globalAlpha=.10;ctx.fillStyle=tcol;
     ctx.beginPath();ctx.arc(p[0],p[1],Rpx,0,TAU);ctx.fill();
-    ctx.globalAlpha=.26;ctx.strokeStyle=tcol;ctx.lineWidth=Math.max(3,Rpx*.20);
+    ctx.globalAlpha=.40;ctx.strokeStyle=tcol;ctx.lineWidth=Math.max(3,Rpx*.20);
     ctx.beginPath();ctx.arc(p[0],p[1],Rpx*.89,0,TAU);ctx.stroke();
     ctx.globalAlpha=.75;ctx.lineWidth=1;
     ctx.beginPath();ctx.arc(p[0],p[1],Rpx,0,TAU);ctx.stroke();
@@ -2763,7 +2771,7 @@ initWidget('twinSandbox',()=>{
     ctx.beginPath();ctx.arc(p[0],p[1],hr,0,TAU);ctx.stroke();
     if(rho>0.85){ctx.setLineDash([6,4]);ctx.lineWidth=1.5;
       ctx.beginPath();ctx.arc(p[0],p[1],hr+7,0,TAU);ctx.stroke();ctx.setLineDash([]);}
-    ctx.globalAlpha=1;ctx.fillStyle=MAP_COL.hot;
+    ctx.globalAlpha=1;ctx.fillStyle=MAP_COL.text.hot;
     ctx.font='10px IBM Plex Mono';ctx.fillText('busiest',p[0]+hr*0.5,p[1]-hr*0.55);
   }
 
@@ -2812,12 +2820,12 @@ initWidget('twinSandbox',()=>{
   note(o.nSites+' site'+(o.nSites>1?'s':'')+' × 3 sectors',MAP_COL.ink);
   sw(tcol);ctx.fillStyle=MAP_COL.ink2;ctx.fillText('  edge margin '+o.marginDb.toFixed(1)+' dB',ax+4,ay);ay+=17;
   sw(tcol);ctx.fillStyle=MAP_COL.ink2;ctx.fillText('  coverage risk '+o.coverage.verdict,ax+4,ay);ay+=17;
-  sw(MAP_COL.hot);ctx.fillStyle=hotOn?MAP_COL.hot:MAP_COL.ink2;
+  sw(MAP_COL.hot);ctx.fillStyle=hotOn?MAP_COL.text.hot:MAP_COL.ink2;
   ctx.fillText('  busiest cell '+(100*rho>999?'>999':(100*rho).toFixed(0))+'% util',ax+4,ay);ay+=17;
   if(o.inputs.failProb>=0.005){
-    note('fail risk '+(100*o.inputs.failProb).toFixed(1)+'% per site:',MAP_COL.tint.high);
-    note('one outage → survivors at',MAP_COL.tint.high);
-    note((100*o.load.rhoAfterFail>999?'>999':(100*o.load.rhoAfterFail).toFixed(0))+'% util (load spillover)',MAP_COL.tint.high);
+    note('fail risk '+(100*o.inputs.failProb).toFixed(1)+'% per site:',MAP_COL.text.high);
+    note('one outage → survivors at',MAP_COL.text.high);
+    note((100*o.load.rhoAfterFail>999?'>999':(100*o.load.rhoAfterFail).toFixed(0))+'% util (load spillover)',MAP_COL.text.high);
   }
   if(base){ay+=6;
     note('deployed: '+base.nSites+' site'+(base.nSites>1?'s':'')+' · '+base.radiusKm.toFixed(1)+' km'+(ghost?' (dashed)':''),MAP_COL.ink2);
